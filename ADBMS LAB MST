@@ -1,0 +1,47 @@
+DROP TABLE IF EXISTS Marks;
+DROP TABLE IF EXISTS Student;
+DROP VIEW IF EXISTS ScoreHigh;
+
+
+CREATE TABLE Student (
+    S_id INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    Dept VARCHAR(50) NOT NULL
+            );
+CREATE TABLE Marks (
+                Mark_id INT PRIMARY KEY,
+                S_id INT,
+                S_subj VARCHAR(50) NOT NULL,
+                Marks INT CHECK (Marks BETWEEN 0 AND 100),
+                FOREIGN KEY (S_id) REFERENCES Student(S_id)
+                                );
+INSERT INTO Student (S_id, Name, Dept) VALUES
+                (1, 'Amit', 'CSE'),
+                (2, 'Neha', 'ECE'),
+                (3, 'Raj', 'ME'),
+                (4, 'Priya', 'CSE'),
+                (5, 'Arjun', 'EEE');
+
+INSERT INTO Marks (Mark_id, S_id, S_subj, Marks) VALUES
+                (101, 1, 'DBMS', 85),
+                (102, 1, 'OS', 76),
+                (103, 2, 'DBMS', 90),
+                (104, 2, 'OS', 65),
+                (105, 3, 'DBMS', 70),
+                (106, 4, 'OS', 88),
+                (107, 4, 'DBMS', 82),
+                (108, 5, 'OS', 55);
+CREATE VIEW ScoreHigh AS
+                SELECT s.S_id, s.Name, s.Dept, m.S_subj, m.Marks
+                FROM Student s
+                JOIN Marks m ON s.S_id = m.S_id
+                WHERE m.Marks > 80;
+SELECT * FROM Student;     
+                SELECT * FROM Marks;
+
+SELECT Dept, AVG(Marks) AS Avg_HighMarks
+                                FROM ScoreHigh
+                                GROUP BY Dept;
+                                       
+                SELECT * FROM ScoreHigh;  
+
